@@ -1,0 +1,15 @@
+{
+    "name": "Arufa",
+    "isLarp": true,
+    "favoriteNumber": 67,
+    "log": [
+        {
+            "date": "2067-05-33",
+            "location": "Palo Alto"
+        },
+        {
+            "data": "2033-05-21",
+            "location": "Sillicon Valley"
+        }
+    ]
+}
