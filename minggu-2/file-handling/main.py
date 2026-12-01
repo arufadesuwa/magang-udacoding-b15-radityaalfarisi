@@ -14,7 +14,7 @@ def main() -> None:
         type = "DIR " if item.is_dir() else "File "
         print(f"{type}: {item.name}")
 
-    with open("read_this.txt", "w+", encoding="utf-8") as f:
+    with open("./playground/read_this.txt", "w+", encoding="utf-8") as f:
         f.write(
             "Engkau bahkan bukan lagi variabel bagiku\nengkau adalah konstanta abadi yang tak tergantikan"
         )
