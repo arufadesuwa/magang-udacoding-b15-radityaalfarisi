@@ -4,9 +4,15 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "requests>=2.34.2",
+]
 
 [tool.uv.workspace]
 members = [
     "minggu-1/keuangan-cli",
+    "minggu-2/request",
 ]
+
+[tool.ty.rules]
+possibly-missing-attribute = "warn"
