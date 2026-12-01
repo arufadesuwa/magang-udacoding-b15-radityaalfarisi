@@ -1,4 +1,8 @@
+import logging
+
 from .exceptions import NumberCantBeNegativeException
+
+logger = logging.getLogger(__name__)
 
 
 def check_age(age):
@@ -13,4 +17,4 @@ def check_age(age):
         else:
             return 'dibawah umur'
     finally:
-        print('checking done')
+        logger.debug("checking done")

@@ -1,18 +1,26 @@
 import csv
 import json
+import logging
 from pathlib import Path
 
 from core import NumberCantBeNegativeException, check_age, data, person, read_csv
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
+logger = logging.getLogger(__name__)
 
 playground = Path("./playground")
 
 
 def main() -> None:
+    logger.info("Mulai proses")
     playground.mkdir(exist_ok=True)
 
     for item in playground.iterdir():
         type = "DIR " if item.is_dir() else "File "
-        print(f"{type}: {item.name}")
+        logger.info("%s: %s", type, item.name)
 
     with open("./playground/read_this.txt", "w+", encoding="utf-8") as f:
         f.write(
@@ -56,19 +64,19 @@ def demo_errors() -> None:
         try:
             result = check_age(age)
         except NumberCantBeNegativeException as e:
-            print(f"Custom error: {e}")
+            logger.error("Custom error: %s", e)
         except TypeError as e:
-            print(f"Type error: {e}")
+            logger.error("Type error: %s", e)
         else:
-            print(f"{age} -> {result}")
+            logger.info("%s -> %s", age, result)
         finally:
-            print("-- selesai --")
+            logger.debug("-- selesai --")
 
     try:
         with open(playground / "tidak_ada.txt", encoding="utf-8") as f:
             f.read()
     except FileNotFoundError:
-        print("File tidak ditemukan")
+        logger.warning("File tidak ditemukan")
 
 
 if __name__ == "__main__":
