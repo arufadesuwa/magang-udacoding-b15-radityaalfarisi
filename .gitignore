@@ -12,3 +12,5 @@ wheels/
 .slide
 
 .ipynb_checkpoints
+
+.idea
