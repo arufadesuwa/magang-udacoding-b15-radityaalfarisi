@@ -10,3 +10,7 @@ wheels/
 .venv
 
 .slide
+
+.ipynb_checkpoints
+
+.idea
